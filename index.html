@@ -1,0 +1,65 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>she wanted to see the Eiffel Tower</title>
+<style>
+  @font-face { font-family: "JB"; src: url("fonts/JetBrainsMono-Regular.ttf"); }
+  @font-face { font-family: "JB"; font-weight: 700; src: url("fonts/JetBrainsMono-Bold.ttf"); }
+  @font-face { font-family: "Corm"; font-weight: 500; src: url("fonts/cormorant-garamond-latin-500-normal.woff2"); }
+  @font-face { font-family: "Corm"; font-weight: 500; font-style: italic; src: url("fonts/cormorant-garamond-latin-500-italic.woff2"); }
+  @font-face { font-family: "Corm"; font-weight: 600; src: url("fonts/cormorant-garamond-latin-600-normal.woff2"); }
+  html, body { margin: 0; background: #000; }
+  #page { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #050508; color: #ececf2; }
+  #film { position: absolute; left: 0; top: 0; width: 1080px; height: 1290px; display: block; }
+  .over { position: absolute; left: 0; right: 0; text-align: center; text-shadow: 0 2px 22px rgba(0,0,0,0.55), 0 0 3px rgba(0,0,0,0.4); }
+  #hook { top: 210px; }
+  #hook .pov { font-family: "JB", monospace; font-size: 22px; letter-spacing: 8px; opacity: 0.85; }
+  #hook .big { font-family: "Corm", serif; font-weight: 600; font-size: 76px; margin-top: 14px; line-height: 1.05; }
+  #hook .small { font-family: "Corm", serif; font-style: italic; font-weight: 500; font-size: 50px; margin-top: 18px; }
+  #shade { position: absolute; left: 0; right: 0; top: 0; height: 760px; background: linear-gradient(rgba(18,14,10,0.55), rgba(18,14,10,0.35) 55%, rgba(18,14,10,0)); }
+  #clock { top: 46px; font-family: "JB", monospace; font-size: 26px; letter-spacing: 3px; opacity: 0.9; }
+  #handle { left: 0; right: 0; bottom: 650px; font-family: "JB", monospace; font-size: 24px; opacity: 0.75; }
+  #end { top: 170px; font-family: "Corm", serif; font-style: italic; font-weight: 500; font-size: 120px; opacity: 0;
+         color: #fff3dc; text-shadow: 0 0 30px rgba(255, 190, 90, 0.9), 0 0 6px rgba(0,0,0,0.5); }
+  #editor { position: absolute; left: 22px; right: 22px; top: 1310px; height: 588px; border-radius: 18px;
+            background: #0b0c12; border: 1px solid #1d2030; overflow: hidden; font-family: "JB", monospace; }
+  #title { height: 54px; display: flex; align-items: center; padding: 0 24px; border-bottom: 1px solid #161927; }
+  #title i { width: 15px; height: 15px; border-radius: 8px; margin-right: 10px; display: inline-block; }
+  #title b { margin-left: auto; font-weight: 400; font-size: 20px; color: #5c6377; }
+  #lines { padding: 30px 0 0 0; font-size: 27px; line-height: 44px; white-space: pre; color: #dde1ec; }
+  #lines div i { font-style: normal; color: #3d4356; display: inline-block; width: 74px; text-align: right; padding-right: 26px; }
+  .cursor { display: inline-block; width: 3px; height: 32px; background: #ff4d6d; vertical-align: -6px; margin-left: 1px; }
+  #status { position: absolute; left: 0; right: 0; bottom: 0; height: 46px; display: flex; align-items: center;
+            padding: 0 24px; font-size: 19px; color: #5c6377; border-top: 1px solid #161927; gap: 26px; }
+  #status .live { color: #5ee08a; }
+  #status .me { margin-left: auto; }
+  .k { color: #ff7994; } .c { color: #6b7389; font-style: italic; } .s { color: #a6da95; } .n { color: #f5be78; }
+  .f { color: #82beff; } .o { color: #96cde1; }
+</style>
+</head>
+<body>
+<div id="page">
+  <canvas id="film" width="1080" height="1290"></canvas>
+  <div id="shade"></div>
+  <div id="clock" class="over">16:40</div>
+  <div id="hook" class="over">
+    <div class="pov">POV</div>
+    <div class="big">she wanted to see<br>the Eiffel Tower...</div>
+    <div class="small">so I coded it for her</div>
+  </div>
+  
+  <div id="handle" class="over">@mosugar.dev</div>
+  <div id="editor">
+    <div id="title"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><b>eiffel — three.js</b></div>
+    <div id="lines"></div>
+    <div id="status"><span class="live">● live</span><span>JavaScript</span><span id="lncol">Ln 1, Col 1</span><span class="me">@mosugar.dev</span></div>
+  </div>
+</div>
+<script type="importmap">
+{ "imports": { "three": "./node_modules/three/build/three.module.js",
+               "three/addons/": "./node_modules/three/examples/jsm/" } }
+</script>
+<script type="module" src="./eiffel.js"></script>
+</body>
+</html>
